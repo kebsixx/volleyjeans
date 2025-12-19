@@ -33,7 +33,9 @@ export default function Home() {
           Details That Move <br /> With You
         </h2>
 
-        <Link href="/catalogue" className="absolute bottom-40 z-30 group pointer-events-auto transition-transform duration-300 hover:-translate-y-1">
+        <Link
+          href="/catalogue"
+          className="absolute bottom-40 z-30 group pointer-events-auto transition-transform duration-300 hover:-translate-y-1">
           <button className="relative bg-[#FF2E51] text-white px-8 py-3 rounded-full font-bold uppercase text-sm tracking-wider hover:bg-red-600 transition-colors shadow-lg">
             view catalogue
           </button>
@@ -157,13 +159,13 @@ export default function Home() {
       {/* Contact Section */}
       <section className="py-50 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F9F9]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col">
             <h2 className="text-5xl font-black text-[#FF2E51] mb-6">
               Contact Us
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed max-w-md">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Volley Jeans is here to help you with any questions or concerns.
+              Feel free to reach out to us anytime.
             </p>
           </div>
 
