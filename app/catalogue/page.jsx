@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -180,9 +181,11 @@ export default function CataloguePage() {
                     </span>
 
                     {/* Buy Now Button */}
-                    <button className="bg-[#FF2E51] text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-red-600 transition-colors shadow-lg">
-                      Buy Now
-                    </button>
+                    <Link href={`/catalogue/${product.id}`}>
+                      <button className="bg-[#FF2E51] text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-red-600 transition-colors shadow-lg">
+                        Buy Now
+                      </button>
+                    </Link>
                   </div>
                 </div>
               </div>
