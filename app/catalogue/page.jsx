@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -5,7 +8,7 @@ import Footer from "../components/Footer";
 const products = [
   {
     id: 1,
-    name: "Baggy Jeans",
+    name: "Waisted Jeans",
     price: 20,
     image:
       "https://images.unsplash.com/photo-1708093576021-546d6e16bb37?w=500&auto=format&fit=crop&q=60",
@@ -61,7 +64,7 @@ const products = [
   },
   {
     id: 9,
-    name: "Baggy Jeans",
+    name: "Short Jeans",
     price: 20,
     image:
       "https://images.unsplash.com/photo-1651694558313-fdfc4ee862ba?w=500&auto=format&fit=crop&q=60",
@@ -76,6 +79,12 @@ const products = [
 ];
 
 export default function CataloguePage() {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-[#F9F9F9]">
       <Navbar />
@@ -98,9 +107,13 @@ export default function CataloguePage() {
             <input
               type="text"
               placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-white text-black rounded-full px-6 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#FF2E51] shadow-sm"
             />
-            <button className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF2E51] transition-colors">
+            <button 
+              onClick={() => setSearchQuery("")}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF2E51] transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -120,7 +133,8 @@ export default function CataloguePage() {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {products.map((product) => (
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((product) => (
             <div
               key={product.id}
               className="relative rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group h-96">
@@ -172,7 +186,14 @@ export default function CataloguePage() {
                 </div>
               </div>
             </div>
-          ))}
+            ))
+          ) : (
+            <div className="col-span-full text-center py-20">
+              <p className="text-gray-500 text-xl">
+                No products found for "{searchQuery}"
+              </p>
+            </div>
+          )}
         </div>
       </main>
 
