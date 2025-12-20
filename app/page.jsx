@@ -4,17 +4,17 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#F9F9F9] text-black font-sans">
+    <div className="min-h-screen bg-volley-white text-black font-sans">
       {/* Navigation / Logo */}
       <nav className="absolute py-6 px-50">
-        <h1 className="text-3xl font-black text-[#FF2E51] tracking-tighter">
+        <h1 className="text-3xl font-black text-volley-red tracking-tighter">
           Volley
         </h1>
       </nav>
 
       {/* Hero Section */}
       <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden">
-        <h2 className="absolute top-1/3 z-0 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-[#2D2D3A] mx-auto font-archivo select-none">
+        <h2 className="absolute top-1/3 z-0 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-volley-dark mx-auto font-archivo select-none">
           Details That Move <br /> With You
         </h2>
 
@@ -30,21 +30,21 @@ export default function Home() {
           </div>
         </div>
 
-        <h2 className="absolute top-1/3 z-20 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-transparent [-webkit-text-stroke:1px_#2D2D3A] md:[-webkit-text-stroke:2px_#2D2D3A] mx-auto font-archivo pointer-events-none select-none">
+        <h2 className="absolute top-1/3 z-20 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-transparent [-webkit-text-stroke:1px_#2C2E3E] md:[-webkit-text-stroke:2px_#2C2E3E] mx-auto font-archivo pointer-events-none select-none">
           Details That Move <br /> With You
         </h2>
 
         <Link
           href="/catalogue"
           className="absolute bottom-40 z-30 group pointer-events-auto transition-transform duration-300 hover:-translate-y-1">
-          <button className="relative bg-[#FF2E51] text-white px-8 py-3 rounded-full font-bold uppercase text-sm tracking-wider hover:bg-red-600 transition-colors shadow-lg">
+          <button className="relative bg-volley-red text-white px-8 py-3 rounded-full font-bold uppercase text-sm tracking-wider hover:bg-red-600 transition-colors shadow-lg">
             view catalogue
           </button>
         </Link>
       </section>
 
       {/* Hook Bar / Marquee */}
-      <div className="w-full bg-[#FF2E51] py-3 overflow-hidden whitespace-nowrap flex">
+      <div className="w-full bg-volley-red py-3 overflow-hidden whitespace-nowrap flex">
         <div className="flex items-center gap-8 text-white font-bold text-xs md:text-sm tracking-widest animate-marquee pr-8">
           <span>• Ekslusif Online</span>
           <span>• Detail Teliti</span>
@@ -87,10 +87,10 @@ export default function Home() {
           <Link
             href="/catalogue"
             className="flex col-span-4 col-start-3 row-start-4 col-end-7 row-end-5 justify-center items-center group gap-4">
-            <h2 className="text-5xl md:text-8xl font-black text-[#2D2D3A] tracking-tighter">
+            <h2 className="text-5xl md:text-8xl font-black text-volley-dark tracking-tighter">
               Catalogue
             </h2>
-            <div className="bg-[#2D2D3A] text-white rounded-full p-2 transition-transform duration-300 group-hover:translate-x-3">
+            <div className="bg-volley-dark text-white rounded-full p-2 transition-transform duration-300 group-hover:translate-x-3">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -158,10 +158,10 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-50 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F9F9]">
+      <section className="py-50 px-6 md:px-12 max-w-7xl mx-auto bg-volley-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="flex flex-col">
-            <h2 className="text-5xl font-black text-[#FF2E51] mb-6">
+            <h2 className="text-5xl font-black text-volley-red mb-6">
               Contact Us
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed max-w-md">
@@ -174,7 +174,7 @@ export default function Home() {
             <form className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="font-bold text-[#2D2D3A]">
+                  <label htmlFor="email" className="font-bold text-volley-dark">
                     Email
                   </label>
                   <input
@@ -185,7 +185,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="font-bold text-[#2D2D3A]">
+                  <label htmlFor="name" className="font-bold text-volley-dark">
                     Name
                   </label>
                   <input
@@ -198,14 +198,14 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="font-bold text-[#2D2D3A]">
+                <label htmlFor="message" className="font-bold text-volley-dark">
                   Message
                 </label>
                 <textarea
                   id="message"
                   rows={6}
                   placeholder="Your Message ..."
-                  className="w-full bg-gray-100 rounded-3xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-[#FF2E51] resize-none"></textarea>
+                  className="w-full bg-gray-100 rounded-3xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-volley-red resize-none"></textarea>
               </div>
             </form>
           </div>

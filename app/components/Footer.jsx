@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2D2D3A] text-white pt-20 pb-10 px-6 md:px-12 mt-auto">
+    <footer className="bg-volley-dark text-white pt-20 pb-10 px-6 md:px-12 mt-auto">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Column 1: Brand Info */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-4xl font-black tracking-tighter text-[#FF2E51]">
+            <h3 className="text-4xl font-black tracking-tighter text-volley-red">
               Volley
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed">
@@ -24,28 +24,28 @@ export default function Footer() {
               <li>
                 <Link
                   href="/catalogue"
-                  className="hover:text-[#FF2E51] transition-colors">
+                  className="hover:text-volley-red transition-colors">
                   Catalogue
                 </Link>
               </li>
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-[#FF2E51] transition-colors">
+                  className="hover:text-volley-red transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
                 <Link
                   href="/size-guide"
-                  className="hover:text-[#FF2E51] transition-colors">
+                  className="hover:text-volley-red transition-colors">
                   Size Guide
                 </Link>
               </li>
               <li>
                 <Link
                   href="/faq"
-                  className="hover:text-[#FF2E51] transition-colors">
+                  className="hover:text-volley-red transition-colors">
                   FAQ & Shipping
                 </Link>
               </li>
@@ -66,7 +66,7 @@ export default function Footer() {
                 {/* Instagram Icon */}
                 <a
                   href="#"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FF2E51] transition-colors">
+                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-volley-red transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -85,7 +85,7 @@ export default function Footer() {
                 {/* Twitter Icon */}
                 <a
                   href="#"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FF2E51] transition-colors">
+                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-volley-red transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -102,7 +102,7 @@ export default function Footer() {
                 {/* LinkedIn Icon */}
                 <a
                   href="#"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FF2E51] transition-colors">
+                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-volley-red transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -132,9 +132,9 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Email Address"
-                className="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#FF2E51] transition-colors text-white"
+                className="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-volley-red transition-colors text-white"
               />
-              <button className="bg-[#FF2E51] hover:bg-red-600 text-white font-bold py-3 rounded-lg text-sm transition-colors">
+              <button className="bg-volley-red hover:bg-red-600 text-white font-bold py-3 rounded-lg text-sm transition-colors">
                 Subscribe
               </button>
             </form>

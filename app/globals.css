@@ -11,6 +11,12 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-archivo: var(--font-archivo-black);
+
+  /* Volley Color Palette */
+  --color-volley-red: #ee2b47;
+  --color-volley-white: #f6f6f6;
+  --color-volley-dark: #2c2e3e;
+  --color-volley-gray: #34374c;
 }
 
 @media (prefers-color-scheme: dark) {

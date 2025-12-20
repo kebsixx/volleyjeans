@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="w-full bg-white/30 border-b border-gray-200 backdrop-blur-sm py-6 px-6 md:px-12 sticky top-0 z-50">
+    <nav className="w-full bg-white/30 backdrop-blur-sm py-4 px-6 md:px-12 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link href="/">
-          <h1 className="text-3xl font-black text-[#FF2E51] tracking-tighter">
+          <h1 className="text-3xl font-black text-volley-red tracking-tighter">
             Volley
           </h1>
         </Link>
@@ -16,7 +16,7 @@ export default function Navbar() {
             className="text-gray-600 hover:text-[#2D2D3A] font-light transition-colors">
             Home
           </Link>
-          <Link href="/catalogue" className="text-[#2D2D3A] font-extrabold">
+          <Link href="/catalogue" className="text-volley-dark font-extrabold">
             Catalogue
           </Link>
           <Link

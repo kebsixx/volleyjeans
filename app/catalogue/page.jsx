@@ -87,13 +87,13 @@ export default function CataloguePage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9]">
+    <div className="min-h-screen bg-volley-white">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-40">
         {/* Header Section */}
         <div className="mb-8">
-          <h1 className="text-5xl md:text-6xl font-black text-[#2D2D3A] mb-4">
+          <h1 className="text-5xl md:text-6xl font-black text-volley-dark mb-4">
             Catalogue Products
           </h1>
           <p className="text-gray-600 text-lg">
@@ -110,11 +110,11 @@ export default function CataloguePage() {
               placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white text-black rounded-full px-6 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#FF2E51] shadow-sm"
+              className="w-full bg-white text-black rounded-full px-6 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-volley-red shadow-sm"
             />
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF2E51] transition-colors">
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-volley-red transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -182,7 +182,7 @@ export default function CataloguePage() {
 
                     {/* Buy Now Button */}
                     <Link href={`/catalogue/${product.id}`}>
-                      <button className="bg-[#FF2E51] text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-red-600 transition-colors shadow-lg">
+                      <button className="bg-volley-red text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-red-600 transition-colors shadow-lg">
                         Buy Now
                       </button>
                     </Link>

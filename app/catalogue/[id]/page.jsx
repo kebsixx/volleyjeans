@@ -107,12 +107,12 @@ export default function ProductDetailPage({ params }) {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#F9F9F9] flex items-center justify-center">
+      <div className="min-h-screen bg-volley-white flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-black text-[#2D2D3A] mb-4">
+          <h1 className="text-4xl font-black text-volley-dark mb-4">
             Product Not Found
           </h1>
-          <Link href="/catalogue" className="text-[#FF2E51] hover:underline">
+          <Link href="/catalogue" className="text-volley-red hover:underline">
             Back to Catalogue
           </Link>
         </div>
@@ -133,14 +133,14 @@ export default function ProductDetailPage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9]">
+    <div className="min-h-screen bg-volley-white">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         {/* Back Button */}
         <Link
           href="/catalogue"
-          className="inline-flex items-center gap-2 text-gray-600 hover:text-[#FF2E51] mb-8 transition-colors">
+          className="inline-flex items-center gap-2 text-gray-600 hover:text-volley-red mb-8 transition-colors">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -170,12 +170,12 @@ export default function ProductDetailPage({ params }) {
 
           {/* Product Info */}
           <div className="flex flex-col justify-center">
-            <h1 className="text-4xl md:text-5xl font-black text-[#2D2D3A] mb-4">
+            <h1 className="text-4xl md:text-5xl font-black text-volley-dark mb-4">
               {product.name}
             </h1>
             <p className="text-gray-600 text-lg mb-6">{product.description}</p>
 
-            <div className="text-4xl font-black text-[#FF2E51] mb-8">
+            <div className="text-4xl font-black text-volley-red mb-8">
               ${product.price}
             </div>
 
@@ -191,7 +191,7 @@ export default function ProductDetailPage({ params }) {
                     onClick={() => setSelectedSize(size)}
                     className={`px-6 py-3 rounded-full font-bold transition-all ${
                       selectedSize === size
-                        ? "bg-[#FF2E51] text-white shadow-lg"
+                        ? "bg-volley-red text-white shadow-lg"
                         : "bg-white text-gray-600 hover:bg-gray-100"
                     }`}>
                     {size}
@@ -211,7 +211,7 @@ export default function ProductDetailPage({ params }) {
                   className="w-12 h-12 rounded-full bg-white text-gray-600 hover:bg-gray-100 font-bold text-xl">
                   -
                 </button>
-                <span className="text-2xl font-bold text-[#2D2D3A] w-12 text-center">
+                <span className="text-2xl font-bold text-volley-dark w-12 text-center">
                   {quantity}
                 </span>
                 <button
@@ -226,10 +226,10 @@ export default function ProductDetailPage({ params }) {
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={handleCheckout}
-                className="flex-1 bg-[#FF2E51] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-600 transition-colors shadow-lg">
+                className="flex-1 bg-volley-red text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-600 transition-colors shadow-lg">
                 Proceed to Checkout
               </button>
-              <button className="flex-1 bg-white text-[#2D2D3A] px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors border-2 border-[#2D2D3A]">
+              <button className="flex-1 bg-white text-volley-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors border-2 border-volley-dark">
                 Add to Cart
               </button>
             </div>
@@ -288,27 +288,27 @@ export default function ProductDetailPage({ params }) {
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Comfortable fit</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Durable construction</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Classic 5-pocket design</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Reinforced stitching</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Button fly closure</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#FF2E51]">✓</span>
+                    <span className="text-volley-red">✓</span>
                     <span>Belt loop waistband</span>
                   </li>
                 </ul>
@@ -316,7 +316,7 @@ export default function ProductDetailPage({ params }) {
 
               {/* Shipping & Returns */}
               <div className="p-6 bg-white rounded-3xl">
-                <h3 className="text-xl font-bold text-[#2D2D3A] mb-4 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-volley-dark mb-4 flex items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -335,19 +335,19 @@ export default function ProductDetailPage({ params }) {
                 </h3>
                 <ul className="space-y-2 text-gray-600">
                   <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span className="text-volley-red mt-1">•</span>
                     <span>Free shipping on orders over $50</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span className="text-volley-red mt-1">•</span>
                     <span>Standard delivery: 5-7 business days</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span className="text-volley-red mt-1">•</span>
                     <span>30-day return policy</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span className="text-volley-red mt-1">•</span>
                     <span>Free returns and exchanges</span>
                   </li>
                 </ul>
