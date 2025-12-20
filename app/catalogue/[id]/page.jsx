@@ -158,7 +158,7 @@ export default function ProductDetailPage({ params }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="relative h-125 md:h-150 rounded-3xl overflow-hidden">
+          <div className="sticky top-30 h-125 md:h-150 rounded-3xl overflow-hidden">
             <Image
               src={product.image}
               alt={product.name}
@@ -235,17 +235,123 @@ export default function ProductDetailPage({ params }) {
             </div>
 
             {/* Product Details */}
-            <div className="mt-8 p-6 bg-white rounded-3xl">
-              <h3 className="text-xl font-bold text-[#2D2D3A] mb-4">
-                Product Details
-              </h3>
-              <ul className="space-y-2 text-gray-600">
-                <li>• Premium quality denim</li>
-                <li>• Comfortable fit</li>
-                <li>• Machine washable</li>
-                <li>• Available in multiple sizes</li>
-                <li>• Free shipping on orders over $50</li>
-              </ul>
+            <div className="mt-8 space-y-4">
+              {/* Material & Care */}
+              <div className="p-6 bg-white rounded-3xl">
+                <h3 className="text-xl font-bold text-[#2D2D3A] mb-4 flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                  Material & Care
+                </h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>100% Premium Cotton Denim</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>Machine wash cold, tumble dry low</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>Do not bleach or iron on print</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Features */}
+              <div className="p-6 bg-white rounded-3xl">
+                <h3 className="text-xl font-bold text-[#2D2D3A] mb-4 flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Features
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Comfortable fit</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Durable construction</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Classic 5-pocket design</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Reinforced stitching</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Button fly closure</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-[#FF2E51]">✓</span>
+                    <span>Belt loop waistband</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Shipping & Returns */}
+              <div className="p-6 bg-white rounded-3xl">
+                <h3 className="text-xl font-bold text-[#2D2D3A] mb-4 flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <rect width="16" height="13" x="6" y="4" rx="2" />
+                    <path d="m22 7-7.1 3.78c-.57.3-1.23.3-1.8 0L6 7" />
+                    <path d="M2 8v11c0 1.1.9 2 2 2h14" />
+                  </svg>
+                  Shipping & Returns
+                </h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>Free shipping on orders over $50</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>Standard delivery: 5-7 business days</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>30-day return policy</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#FF2E51] mt-1">•</span>
+                    <span>Free returns and exchanges</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
