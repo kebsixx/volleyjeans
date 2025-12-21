@@ -334,7 +334,7 @@ export default function PrivacyPage() {
 
           {/* Navigation Links */}
           <div className="mt-12 pt-8 border-t border-gray-200">
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="flex flex-row justify-between items-center gap-4">
               <Link
                 href="/"
                 className="inline-flex items-center gap-2 text-volley-red hover:text-red-600 font-bold transition-colors">

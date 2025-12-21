@@ -70,7 +70,7 @@ export default function Home() {
       </div>
 
       {/* Catalogue Section */}
-      <section className="py-20 px-4 md:px-12 mt-20 max-w-7xl mx-auto">
+      <section className="py-8 md:py-20 px-4 md:px-12 mt-20 max-w-7xl mx-auto">
         <div className="grid grid-cols-8 grid-rows-7 gap-2 md:gap-4">
           {/* Item 1 - Tall */}
           <div className="relative col-span-2 row-span-4 row-end-5 rounded-3xl overflow-hidden group">
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-50 px-6 md:px-12 max-w-7xl mx-auto bg-volley-white">
+      <section className="py-20 md:py-50 px-6 md:px-12 max-w-7xl mx-auto bg-volley-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="flex flex-col">
             <h2 className="text-5xl font-black text-volley-red mb-6">
