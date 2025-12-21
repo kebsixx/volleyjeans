@@ -99,12 +99,12 @@ export default function ProductDetailPage({ params }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="relative w-full h-125 md:h-175">
+          <div className="sticky top-25 w-full h-125 md:h-175">
             <Image
               src={urlFor(product.image).width(800).height(1000).url()}
               alt={product.name}
               fill
-              className="object-cover"
+              className="object-cover rounded-2xl"
               priority
             />
           </div>
@@ -173,7 +173,7 @@ export default function ProductDetailPage({ params }) {
                 className="flex-1 bg-volley-red text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-600 transition-colors shadow-lg">
                 Proceed to Checkout
               </button>
-              <button className="flex-1 bg-white text-volley-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors border-2 border-volley-dark">
+              <button className="flex-1 bg-white text-volley-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
                 Add to Cart
               </button>
             </div>

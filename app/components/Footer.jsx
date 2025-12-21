@@ -12,8 +12,7 @@ export default function Footer() {
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed">
               Details That Move With You. <br />
-              Menciptakan kenyamanan dalam setiap langkah dengan desain yang tak
-              lekang oleh waktu.
+              Where Style Meets Performance.
             </p>
           </div>
 
@@ -126,7 +125,7 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-lg mb-6">Newsletter</h4>
             <p className="text-gray-400 text-sm mb-4">
-              Dapatkan update eksklusif dan promo menarik.
+              Get exclusive updates and special offers.
             </p>
             <form className="flex flex-col gap-2">
               <input
