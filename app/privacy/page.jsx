@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             <h2 className="text-3xl font-bold text-volley-dark mb-6">
               1. Information We Collect
             </h2>
-            
+
             <h3 className="text-2xl font-bold text-volley-dark mb-4 mt-8">
               Personal Information
             </h3>
@@ -62,7 +62,10 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside space-y-2 text-gray-600 mb-6 ml-4">
               <li>Name and contact information (email, phone, address)</li>
               <li>Billing and shipping information</li>
-              <li>Payment information (processed securely through our payment provider)</li>
+              <li>
+                Payment information (processed securely through our payment
+                provider)
+              </li>
               <li>Order history and preferences</li>
               <li>Account credentials</li>
             </ul>
@@ -95,7 +98,9 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside space-y-2 text-gray-600 mb-6 ml-4">
               <li>Process and fulfill your orders</li>
               <li>Communicate with you about your orders and account</li>
-              <li>Send promotional emails and newsletters (with your consent)</li>
+              <li>
+                Send promotional emails and newsletters (with your consent)
+              </li>
               <li>Improve our website and customer service</li>
               <li>Personalize your shopping experience</li>
               <li>Prevent fraud and enhance security</li>
@@ -113,7 +118,7 @@ export default function PrivacyPage() {
               We do not sell, trade, or rent your personal information to third
               parties. We may share your information with:
             </p>
-            
+
             <h3 className="text-xl font-bold text-volley-dark mb-4 mt-6">
               Service Providers
             </h3>
@@ -156,10 +161,22 @@ export default function PrivacyPage() {
               Types of cookies we use:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-600 mb-6 ml-4">
-              <li><strong>Essential Cookies:</strong> Necessary for website functionality</li>
-              <li><strong>Performance Cookies:</strong> Help us understand how visitors use our site</li>
-              <li><strong>Functionality Cookies:</strong> Remember your preferences</li>
-              <li><strong>Marketing Cookies:</strong> Track your activity to deliver relevant ads</li>
+              <li>
+                <strong>Essential Cookies:</strong> Necessary for website
+                functionality
+              </li>
+              <li>
+                <strong>Performance Cookies:</strong> Help us understand how
+                visitors use our site
+              </li>
+              <li>
+                <strong>Functionality Cookies:</strong> Remember your
+                preferences
+              </li>
+              <li>
+                <strong>Marketing Cookies:</strong> Track your activity to
+                deliver relevant ads
+              </li>
             </ul>
           </section>
 
@@ -196,16 +213,36 @@ export default function PrivacyPage() {
               You have the right to:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-600 mb-6 ml-4">
-              <li><strong>Access:</strong> Request a copy of your personal information</li>
-              <li><strong>Correction:</strong> Update or correct inaccurate information</li>
-              <li><strong>Deletion:</strong> Request deletion of your personal information</li>
-              <li><strong>Opt-out:</strong> Unsubscribe from marketing communications</li>
-              <li><strong>Data Portability:</strong> Receive your data in a portable format</li>
-              <li><strong>Object:</strong> Object to certain processing of your data</li>
+              <li>
+                <strong>Access:</strong> Request a copy of your personal
+                information
+              </li>
+              <li>
+                <strong>Correction:</strong> Update or correct inaccurate
+                information
+              </li>
+              <li>
+                <strong>Deletion:</strong> Request deletion of your personal
+                information
+              </li>
+              <li>
+                <strong>Opt-out:</strong> Unsubscribe from marketing
+                communications
+              </li>
+              <li>
+                <strong>Data Portability:</strong> Receive your data in a
+                portable format
+              </li>
+              <li>
+                <strong>Object:</strong> Object to certain processing of your
+                data
+              </li>
             </ul>
             <p className="text-gray-600 leading-relaxed">
               To exercise these rights, please contact us at{" "}
-              <a href="mailto:privacy@volleyjeans.com" className="text-volley-red hover:underline font-semibold">
+              <a
+                href="mailto:privacy@volleyjeans.com"
+                className="text-volley-red hover:underline font-semibold">
                 privacy@volleyjeans.com
               </a>
             </p>
@@ -278,25 +315,28 @@ export default function PrivacyPage() {
             <div className="bg-white p-6 rounded-2xl">
               <p className="text-gray-600 mb-2">
                 <strong className="text-volley-dark">Email:</strong>{" "}
-                <a href="mailto:privacy@volleyjeans.com" className="text-volley-red hover:underline">
+                <a
+                  href="mailto:privacy@volleyjeans.com"
+                  className="text-volley-red hover:underline">
                   privacy@volleyjeans.com
                 </a>
               </p>
               <p className="text-gray-600 mb-2">
-                <strong className="text-volley-dark">Address:</strong> 123 Fashion Street, Style City, SC 12345
+                <strong className="text-volley-dark">Address:</strong> 123
+                Fashion Street, Style City, SC 12345
               </p>
               <p className="text-gray-600">
-                <strong className="text-volley-dark">Phone:</strong> +1 (555) 123-4567
+                <strong className="text-volley-dark">Phone:</strong> +1 (555)
+                123-4567
               </p>
             </div>
           </section>
 
           {/* Back to Home */}
           <div className="mt-12 pt-8 border-t border-gray-200 text-center">
-            <Link 
-              href="/" 
-              className="inline-flex items-center gap-2 text-volley-red hover:text-red-600 font-bold transition-colors"
-            >
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-volley-red hover:text-red-600 font-bold transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
