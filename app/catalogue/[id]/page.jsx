@@ -94,7 +94,7 @@ export default function ProductDetailPage({ params }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="sticky top-25 w-full h-125 md:h-175">
+          <div className="relative md:sticky md:top-25 w-full h-110 xl:h-150">
             <Image
               src={urlFor(product.image).width(800).height(1000).url()}
               alt={product.name}
