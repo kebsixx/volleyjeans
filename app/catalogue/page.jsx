@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
@@ -9,22 +10,16 @@ import { getAllProducts, urlFor } from "@/sanity/lib/fetch";
 
 export default function CataloguePage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const data = await getAllProducts();
-        setProducts(data);
-      } catch (error) {
-        console.error("Error loading products:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchProducts();
-  }, []);
+  const {
+    data: products = [],
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["products"],
+    queryFn: getAllProducts,
+  });
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -77,9 +72,14 @@ export default function CataloguePage() {
         </div>
 
         {/* Products Grid */}
-        {loading ? (
+        {isLoading ? (
           <div className="text-center py-20">
             <p className="text-gray-500 text-xl">Loading products...</p>
+          </div>
+        ) : isError ? (
+          <div className="text-center py-20">
+            <p className="text-red-500 text-xl">Error loading products</p>
+            <p className="text-gray-500 mt-2">{error?.message}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">

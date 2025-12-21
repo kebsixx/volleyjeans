@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, use } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,29 +13,23 @@ const defaultSizes = ["S", "M", "L", "XL", "XXL"];
 
 export default function ProductDetailPage({ params }) {
   const router = useRouter();
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const resolvedParams = use(params);
+  const slug = resolvedParams.id;
+
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  useEffect(() => {
-    async function fetchProduct() {
-      try {
-        // params is a Promise in Next.js 15+, need to await it
-        const resolvedParams = await params;
-        const slug = resolvedParams.id;
-        const data = await getProductBySlug(slug);
-        setProduct(data);
-      } catch (error) {
-        console.error("Error loading product:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchProduct();
-  }, [params]);
+  const {
+    data: product,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["product", slug],
+    queryFn: () => getProductBySlug(slug),
+    enabled: !!slug,
+  });
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-volley-white flex items-center justify-center">
         <div className="text-center">
@@ -44,7 +39,7 @@ export default function ProductDetailPage({ params }) {
     );
   }
 
-  if (!product) {
+  if (isError || !product) {
     return (
       <div className="min-h-screen bg-volley-white flex items-center justify-center">
         <div className="text-center">
