@@ -1,109 +1,48 @@
 "use client";
 
-import { useState, use } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import { getProductBySlug, urlFor } from "@/sanity/lib/fetch";
 
-const products = [
-  {
-    id: 1,
-    name: "Waisted Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1708093576021-546d6e16bb37?w=500&auto=format&fit=crop&q=60",
-    description:
-      "Premium quality waisted jeans with comfortable fit and modern design. Perfect for everyday wear.",
-  },
-  {
-    id: 2,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500&auto=format&fit=crop&q=60",
-    description:
-      "Stylish baggy jeans with relaxed fit. Made from high-quality denim for maximum comfort.",
-  },
-  {
-    id: 3,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=500&auto=format&fit=crop&q=60",
-    description:
-      "Classic baggy style with premium fabric and excellent durability.",
-  },
-  {
-    id: 4,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1533108676735-30c9bb43fda3?w=500&auto=format&fit=crop&q=60",
-    description:
-      "Comfortable baggy jeans perfect for casual and streetwear style.",
-  },
-  {
-    id: 5,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=60",
-    description: "Modern baggy jeans with vintage-inspired design.",
-  },
-  {
-    id: 6,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1725387072845-7431bbc453bc?w=500&auto=format&fit=crop&q=60",
-    description:
-      "Premium denim baggy jeans with superior quality construction.",
-  },
-  {
-    id: 7,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1578693082747-50c396cacd81?w=500&auto=format&fit=crop&q=60",
-    description: "Versatile baggy jeans suitable for various occasions.",
-  },
-  {
-    id: 8,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?w=500&auto=format&fit=crop&q=60",
-    description: "Trendy baggy jeans with contemporary styling.",
-  },
-  {
-    id: 9,
-    name: "Short Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1651694558313-fdfc4ee862ba?w=500&auto=format&fit=crop&q=60",
-    description: "Comfortable short jeans perfect for summer and warm weather.",
-  },
-  {
-    id: 10,
-    name: "Baggy Jeans",
-    price: 20,
-    image:
-      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&auto=format&fit=crop&q=60",
-    description: "Classic baggy jeans with timeless appeal.",
-  },
-];
-
-const sizes = ["S", "M", "L", "XL", "XXL"];
+const defaultSizes = ["S", "M", "L", "XL", "XXL"];
 
 export default function ProductDetailPage({ params }) {
   const router = useRouter();
-  const { id } = use(params);
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  const product = products.find((p) => p.id === parseInt(id));
+  useEffect(() => {
+    async function fetchProduct() {
+      try {
+        // params is a Promise in Next.js 15+, need to await it
+        const resolvedParams = await params;
+        const slug = resolvedParams.id;
+        const data = await getProductBySlug(slug);
+        setProduct(data);
+      } catch (error) {
+        console.error("Error loading product:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProduct();
+  }, [params]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-volley-white flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-xl text-gray-600">Loading product...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -132,6 +71,8 @@ export default function ProductDetailPage({ params }) {
     // router.push('/checkout'); // Uncomment when you create checkout page
   };
 
+  const availableSizes = product?.sizes || defaultSizes;
+
   return (
     <div className="min-h-screen bg-volley-white">
       <Navbar />
@@ -158,9 +99,9 @@ export default function ProductDetailPage({ params }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="sticky top-30 h-125 md:h-150 rounded-3xl overflow-hidden">
+          <div className="relative w-full h-125 md:h-175">
             <Image
-              src={product.image}
+              src={urlFor(product.image).width(800).height(1000).url()}
               alt={product.name}
               fill
               className="object-cover"
@@ -173,7 +114,10 @@ export default function ProductDetailPage({ params }) {
             <h1 className="text-4xl md:text-5xl font-black text-volley-dark mb-4">
               {product.name}
             </h1>
-            <p className="text-gray-600 text-lg mb-6">{product.description}</p>
+            <p className="text-gray-600 text-lg mb-6">
+              {product.description ||
+                "Premium quality jeans with comfortable fit and modern design."}
+            </p>
 
             <div className="text-4xl font-black text-volley-red mb-8">
               ${product.price}
@@ -185,7 +129,7 @@ export default function ProductDetailPage({ params }) {
                 Select Size
               </h3>
               <div className="flex gap-3">
-                {sizes.map((size) => (
+                {availableSizes.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
@@ -254,18 +198,31 @@ export default function ProductDetailPage({ params }) {
                   Material & Care
                 </h3>
                 <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
-                    <span>100% Premium Cotton Denim</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
-                    <span>Machine wash cold, tumble dry low</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#FF2E51] mt-1">•</span>
-                    <span>Do not bleach or iron on print</span>
-                  </li>
+                  {product.material && (
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#FF2E51] mt-1">•</span>
+                      <span>{product.material}</span>
+                    </li>
+                  )}
+                  {product.care && product.care.length > 0 ? (
+                    product.care.map((instruction, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span className="text-[#FF2E51] mt-1">•</span>
+                        <span>{instruction}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <>
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#FF2E51] mt-1">•</span>
+                        <span>Machine wash cold, tumble dry low</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#FF2E51] mt-1">•</span>
+                        <span>Do not bleach or iron on print</span>
+                      </li>
+                    </>
+                  )}
                 </ul>
               </div>
 
@@ -287,30 +244,33 @@ export default function ProductDetailPage({ params }) {
                   Features
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Comfortable fit</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Durable construction</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Classic 5-pocket design</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Reinforced stitching</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Button fly closure</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-volley-red">✓</span>
-                    <span>Belt loop waistband</span>
-                  </li>
+                  {product.features && product.features.length > 0 ? (
+                    product.features.map((feature, index) => (
+                      <li key={index} className="flex items-center gap-2">
+                        <span className="text-volley-red">✓</span>
+                        <span>{feature}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <>
+                      <li className="flex items-center gap-2">
+                        <span className="text-volley-red">✓</span>
+                        <span>Comfortable fit</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="text-volley-red">✓</span>
+                        <span>Durable construction</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="text-volley-red">✓</span>
+                        <span>Classic 5-pocket design</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="text-volley-red">✓</span>
+                        <span>Reinforced stitching</span>
+                      </li>
+                    </>
+                  )}
                 </ul>
               </div>
 
