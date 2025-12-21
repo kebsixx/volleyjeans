@@ -6,31 +6,29 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-volley-white text-black font-sans">
       {/* Navigation / Logo */}
-      <nav className="absolute py-6 px-50">
+      <nav className="absolute z-10 py-6 px-10 md:absolute md:px-50">
         <h1 className="text-3xl font-black text-volley-red tracking-tighter">
           Volley
         </h1>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden">
-        <h2 className="absolute top-1/3 z-0 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-volley-dark mx-auto font-archivo select-none">
+      <section className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
+        <h2 className="absolute top-1/3 z-0 text-[2.75rem] text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-volley-dark mx-auto font-archivo select-none">
           Details That Move <br /> With You
         </h2>
 
-        <div className="absolute z-10 w-full h-screen flex items-center justify-center pointer-events-none">
-          <div className="w-75 h-100 md:w-full md:h-200 -mt-10 md:-mt-20">
-            <Image
-              src="/img/hero-image.png"
-              alt="Volley Jeans Hero"
-              fill
-              className="object-contain object-center"
-              priority
-            />
-          </div>
+        <div className="absolute inset-0 w-full h-full">
+          <Image
+            src="/img/hero-image.png"
+            alt="Volley Jeans Hero"
+            fill
+            className="object-cover object-top origin-top scale-80 md:scale-100 md:object-contain md:object-center"
+            priority
+          />
         </div>
 
-        <h2 className="absolute top-1/3 z-20 text-5xl text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-transparent [-webkit-text-stroke:1px_#2C2E3E] md:[-webkit-text-stroke:2px_#2C2E3E] mx-auto font-archivo pointer-events-none select-none">
+        <h2 className="absolute top-1/3 z-20 text-[2.75rem] text-center leading-[0.85] md:text-7xl lg:text-9xl font-black text-transparent [-webkit-text-stroke:1px_#2C2E3E] md:[-webkit-text-stroke:2px_#2C2E3E] mx-auto font-archivo pointer-events-none select-none">
           Details That Move <br /> With You
         </h2>
 
@@ -72,8 +70,8 @@ export default function Home() {
       </div>
 
       {/* Catalogue Section */}
-      <section className="py-20 px-6 md:px-12 mt-20 max-w-7xl mx-auto">
-        <div className="grid grid-cols-8 grid-rows-7 gap-4">
+      <section className="py-20 px-4 md:px-12 mt-20 max-w-7xl mx-auto">
+        <div className="grid grid-cols-8 grid-rows-7 gap-2 md:gap-4">
           {/* Item 1 - Tall */}
           <div className="relative col-span-2 row-span-4 row-end-5 rounded-3xl overflow-hidden group">
             <Image
@@ -87,14 +85,13 @@ export default function Home() {
           <Link
             href="/catalogue"
             className="flex col-span-4 col-start-3 row-start-4 col-end-7 row-end-5 justify-center items-center group gap-4">
-            <h2 className="text-5xl md:text-8xl font-black text-volley-dark tracking-tighter">
+            <h2 className="text-4xl md:text-8xl font-black text-volley-dark tracking-tighter">
               Catalogue
             </h2>
-            <div className="bg-volley-dark text-white rounded-full p-2 transition-transform duration-300 group-hover:translate-x-3">
+            <div className="bg-volley-dark text-white rounded-full p-1 md:p-2 transition-transform duration-300 group-hover:translate-x-3">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
+                className="w-4 h-4 md:w-8 md:h-8"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
